@@ -8,7 +8,7 @@
 
 import streamlit as st
 
-st.set_page_config(page_title="Coastal Modelling · Data Processing", page_icon="🌊", layout="wide")
+st.set_page_config(page_title="Coastal Modelling Toolkit · Data Processing", page_icon="🌊", layout="wide")
 
 PAGES = {
     "": [
