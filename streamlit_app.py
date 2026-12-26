@@ -1,49 +1,48 @@
+# Coastal Modelling — Data Processing web app (entry point)
+#
+# The sidebar is only the menu. Every tool is one file in the "tools" folder.
+# To add a new tool:
+#   1. create tools/<your_tool>.py (write it like a normal Streamlit script, without st.set_page_config)
+#   2. add one st.Page(...) line to PAGES below, in the section where it belongs
+#   3. (optional) add it to the TOOLS list in tools/home.py so it gets a card on the Home page
+
 import streamlit as st
 
-st.title("🌊 Coastal Modelling — Data Processing")
-st.markdown("Pre-processing tools that turn raw data into model-ready inputs. "
-            "Pick a tool below or from the menu on the left.")
+st.set_page_config(page_title="Coastal Modelling · Data Processing", page_icon="🌊", layout="wide")
 
-# One card per tool: (page file, icon, title, description, steps)
-TOOLS = [
-    ("tools/wind_wave.py", "🌬️", "Wind & wave data",
-     "Extract wind and wave time series from NetCDF (ERA5, CMEMS…) at selected points.",
-     "NetCDF → select points → U/V to speed & direction → time series & roses → Excel & maps"),
-    ("tools/bathymetry.py", "🗺️", "Bathymetry: ASCII grid → CSV",
-     "Turn an ESRI ASCII grid into a clean point file for model mesh / grid generation.",
-     "ASCII grid → raster to points → coordinates → remove positive depths → CSV"),
-]
+PAGES = {
+    "": [
+        st.Page("tools/home.py", title="Home", icon=":material/home:", default=True),
+    ],
+    "Metocean": [
+        st.Page("tools/wind_wave.py", title="Wind & wave data", icon=":material/air:"),
+    ],
+    "Bathymetry": [
+        st.Page("tools/bathymetry.py", title="ASCII grid → CSV", icon=":material/water:"),
+    ],
+    # "Coming next": [
+    #     st.Page("tools/tide.py", title="Tide data", icon=":material/tsunami:"),
+    # ],
+}
 
-# Card style: square, soft rounded corners, light shadow (only on this page)
+st.logo("assets/logo.png", icon_image="assets/icon.png", size="large")
+
+# Light, rounded sidebar menu
 st.markdown("""
 <style>
-[class*="st-key-card"] {
-    aspect-ratio: 1 / 1;          /* square: width = height */
-    border-radius: 22px;          /* soft corners: bigger number = rounder */
-    border: 1px solid #e6e9ef;
-    background: #ffffff;
-    box-shadow: 0 4px 14px rgba(16, 24, 40, 0.06);
-    padding: 22px 22px 16px 22px;
-    transition: transform .15s ease, box-shadow .15s ease;
-}
-[class*="st-key-card"]:hover {    /* small lift when the mouse is over a card */
-    transform: translateY(-3px);
-    box-shadow: 0 10px 24px rgba(16, 24, 40, 0.10);
-}
-[class*="st-key-card"] > div:last-child { margin-top: auto; }   /* "Open tool" stays at the bottom */
+[data-testid="stSidebar"] { background: #f6f8fb; border-right: 1px solid #e6e9ef; }
+[data-testid="stSidebarNav"] a { border-radius: 10px; padding: 6px 10px; margin: 1px 6px; }
+[data-testid="stSidebarNav"] a:hover { background: #eaf0fb; }
+[data-testid="stSidebarNav"] a[aria-current="page"] { background: #dfe9fb; }
+[data-testid="stSidebarNav"] a[aria-current="page"] span { color: #1a56db; font-weight: 600; }
+[data-testid="stNavSectionHeader"] { font-size: 0.72rem; letter-spacing: .08em; text-transform: uppercase;
+                                     color: #8a94a6; margin-top: 10px; }
 </style>
 """, unsafe_allow_html=True)
 
-N_COLS = 4   # cards per row: more columns = smaller squares
-cols = st.columns(N_COLS, gap="medium")
-for k, (page, icon, title, desc, steps) in enumerate(TOOLS):
-    with cols[k % N_COLS].container(border=True, key=f"card_{k}"):
-        st.markdown(f"### {icon} {title}")
-        st.write(desc)
-        st.caption(steps)
-        st.page_link(page, label="Open tool", icon=":material/arrow_forward:")
+page = st.navigation(PAGES, position="sidebar", expanded=True)
 
-with cols[len(TOOLS) % N_COLS].container(border=True, key="card_more"):
-    st.markdown("### 🚧 More coming")
-    st.write("New pre-processing tools will be added here step by step.")
-    st.caption("Ideas: tide data, river discharge, coastline / boundary preparation, model output post-processing")
+with st.sidebar:
+    st.caption("🌊 Coastal Modelling · Data Processing  \nPre-processing tools for coastal & ocean models")
+
+page.run()
