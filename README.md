@@ -1,4 +1,4 @@
-# 📦 Streamlit App Starter Kit 
+# 📦 Streamlit Coastal Toolkit
 ```
 ⬆️ (Replace above with your app's name)
 ```
