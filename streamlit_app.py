@@ -20,6 +20,9 @@ PAGES = {
     "Bathymetry": [
         st.Page("tools/bathymetry.py", title="ASCII grid → CSV", icon=":material/water:"),
     ],
+    "Hydrodynamics": [
+        st.Page("tools/tidal_phase.py", title="Tidal phases (dfsu)", icon=":material/waves:"),
+    ],
     # "Coming next": [
     #     st.Page("tools/tide.py", title="Tide data", icon=":material/tsunami:"),
     # ],
