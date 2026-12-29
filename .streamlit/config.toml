@@ -1,6 +1,4 @@
-[theme]
-primaryColor="#F63366"
-backgroundColor="#FFFFFF"
-secondaryBackgroundColor="#F0F2F6"
-textColor="#262730"
-font="sans serif"
+[server]
+# MB. Online (Streamlit Cloud) memory is ~2.7 GB, so very large files only work when the app runs on your PC.
+maxUploadSize = 10000
+maxMessageSize = 1000
